@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>
+Tulipan's | Sistema Administrativo
+</title>
+
+
+
+<link 
+rel="stylesheet"
+href="dashboard.css">
+
+
+
+<link 
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+
+<body>
+
+
+<!-- ============================
+ SIDEBAR
+============================= -->
+
+
+<aside class="sidebar">
+
+
+<div class="brand">
+
+
+<i class="fa-solid fa-utensils"></i>
+
+<h2>
+Tulipan's
+</h2>
+
+
+</div>
+
+
+
+
+<div class="profile">
+
+
+<i class="fa-solid fa-user-circle"></i>
+
+
+<div>
+
+<h3>
+Administrador
+</h3>
+
+
+<p>
+🟢 Online
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<nav>
+
+
+<button onclick="mostrarSeccion('inicio')">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Dashboard
+
+</button>
+
+
+
+
+<button onclick="mostrarSeccion('clientes')">
+
+<i class="fa-solid fa-users"></i>
+
+Clientes
+
+</button>
+
+
+
+
+
+<button onclick="mostrarSeccion('reservas')">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Reservas
+
+</button>
+
+
+
+
+
+<button onclick="mostrarSeccion('agenda')">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Agenda digital
+
+</button>
+
+
+
+
+
+<button onclick="mostrarSeccion('mesas')">
+
+<i class="fa-solid fa-chair"></i>
+
+Mesas
+
+</button>
+
+
+
+
+
+<button onclick="mostrarSeccion('pagos')">
+
+<i class="fa-solid fa-money-bill"></i>
+
+Pagos
+
+</button>
+
+
+
+
+
+<button onclick="mostrarSeccion('reportes')">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Reportes
+
+</button>
+
+
+
+
+
+<button onclick="mostrarSeccion('marketing')">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Marketing
+
+</button>
+
+
+
+
+
+<button onclick="mostrarSeccion('configuracion')">
+
+<i class="fa-solid fa-gear"></i>
+
+Configuración
+
+</button>
+
+
+
+</nav>
+
+
+
+
+
+<div class="sidebar-bottom">
+
+
+<button onclick="modoOscuro()">
+
+<i class="fa-solid fa-moon"></i>
+
+Modo oscuro
+
+</button>
+
+
+
+<a href="index.html">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Volver web
+
+</a>
+
+
+</div>
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+
+
+<!-- ============================
+ CONTENIDO
+============================= -->
+
+
+<main class="main">
+
+
+
+<header>
+
+
+<h1>
+Sistema Administrativo
+</h1>
+
+
+<p>
+Gestión integral de Tulipan's Restaurant
+</p>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<!-- ============================
+ DASHBOARD PRINCIPAL
+============================= -->
+
+
+<section id="inicio" class="section active">
+
+
+
+<h2>
+Resumen general
+</h2>
+
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+<i class="fa-solid fa-users"></i>
+
+<h3 id="totalClientes">
+1245
+</h3>
+
+<p>
+Clientes
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+<h3>
+328
+</h3>
+
+
+<p>
+Reservas
+</p>
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-money-bill-wave"></i>
+
+
+<h3>
+S/58,420
+</h3>
+
+
+<p>
+Ingresos
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-star"></i>
+
+
+<h3>
+92%
+</h3>
+
+
+<p>
+Satisfacción
+</p>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+<div class="chart-container">
+
+
+<h3>
+Reservas mensuales
+</h3>
+
+
+<canvas id="chartReservas"></canvas>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ============================
+ CLIENTES
+============================= -->
+
+
+<section id="clientes" class="section">
+
+
+<h2>
+Base de datos de clientes
+</h2>
+
+
+
+<div class="toolbar">
+
+
+<input 
+type="text"
+id="buscarCliente"
+placeholder="Buscar cliente...">
+
+
+
+<button onclick="nuevoCliente()">
+
++ Nuevo cliente
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+<th>
+DNI
+</th>
+
+<th>
+Nombre
+</th>
+
+<th>
+País
+</th>
+
+<th>
+Correo
+</th>
+
+<th>
+WhatsApp
+</th>
+
+<th>
+Consumo
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="tablaClientes">
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ============================
+ RESERVAS
+============================= -->
+
+
+<section id="reservas" class="section">
+
+
+<h2>
+Gestión de reservas
+</h2>
+
+
+
+<div class="reservation-box">
+
+
+<h3>
+Nueva reserva
+</h3>
+
+
+<input placeholder="Nombre cliente">
+
+
+<input placeholder="Fecha">
+
+
+<input placeholder="Hora">
+
+
+<select>
+
+<option>
+Mesa 1
+</option>
+
+<option>
+Mesa 2
+</option>
+
+<option>
+Mesa 3
+</option>
+
+
+</select>
+
+
+<button>
+Registrar reserva
+</button>
+
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ============================
+ AGENDA
+============================= -->
+
+
+<section id="agenda" class="section">
+
+
+<h2>
+Agenda digital
+</h2>
+
+
+
+<div class="calendar">
+
+
+<div>
+Lunes
+<br>
+3 reservas
+</div>
+
+
+<div>
+Martes
+<br>
+5 reservas
+</div>
+
+
+<div>
+Miércoles
+<br>
+2 reservas
+</div>
+
+
+<div>
+Jueves
+<br>
+7 reservas
+</div>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ============================
+ MESAS
+============================= -->
+
+
+<section id="mesas" class="section">
+
+
+<h2>
+Disponibilidad de mesas
+</h2>
+
+
+
+<div class="tables">
+
+
+<div class="available">
+Mesa 1 🟢
+</div>
+
+
+<div class="busy">
+Mesa 2 🔴
+</div>
+
+
+
+<div class="reserved">
+Mesa 3 🟡
+</div>
+
+
+
+<div class="available">
+Mesa 4 🟢
+</div>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ============================
+ PAGOS
+============================= -->
+
+
+<section id="pagos" class="section">
+
+
+<h2>
+Control de pagos
+</h2>
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+Yape
+
+<br>
+
+45%
+
+</div>
+
+
+
+<div class="card">
+
+Tarjeta
+
+<br>
+
+30%
+
+</div>
+
+
+
+<div class="card">
+
+Efectivo
+
+<br>
+
+20%
+
+</div>
+
+
+
+<div class="card">
+
+Plin
+
+<br>
+
+5%
+
+</div>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ============================
+ REPORTES
+============================= -->
+
+
+<section id="reportes" class="section">
+
+
+<h2>
+Reportes empresariales
+</h2>
+
+
+
+<div class="chart-container">
+
+
+<canvas id="chartVentas"></canvas>
+
+
+</div>
+
+
+
+<div class="chart-container">
+
+
+<canvas id="chartClientes"></canvas>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ============================
+ MARKETING
+============================= -->
+
+
+<section id="marketing" class="section">
+
+
+<h2>
+Medición digital
+</h2>
+
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+<i class="fa-brands fa-google"></i>
+
+<h3>
+12540
+</h3>
+
+<p>
+Visitas Maps
+</p>
+
+</div>
+
+
+
+
+<div class="card">
+
+<i class="fa-brands fa-facebook"></i>
+
+
+<h3>
+8250
+</h3>
+
+
+<p>
+Seguidores
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<i class="fa-brands fa-whatsapp"></i>
+
+
+<h3>
+320
+</h3>
+
+
+<p>
+Reservas WhatsApp
+</p>
+
+</div>
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ============================
+ CONFIGURACION
+============================= -->
+
+
+<section id="configuracion" class="section">
+
+
+<h2>
+Configuración
+</h2>
+
+
+<p>
+Datos del restaurante:
+</p>
+
+
+<ul>
+
+<li>
+Tulipan's Restaurant
+</li>
+
+
+<li>
+Puno - Perú
+</li>
+
+
+<li>
+Gastronomía puneña y peruana
+</li>
+
+
+</ul>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+</main>
+
+
+
+
+
+
+<script src="dashboard.js"></script>
+
+
+</body>
+
+
+</html>

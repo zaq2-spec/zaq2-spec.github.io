@@ -1,0 +1,4566 @@
+/*==========================================================
+    TULIPAN'S RESTAURANT
+    styles.css
+
+    Proyecto Web Turístico
+==========================================================*/
+
+
+
+/*==========================================================
+    IMPORTACIONES
+==========================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+
+/*==========================================================
+    VARIABLES
+==========================================================*/
+
+:root{
+
+    /* Colores */
+
+    --primary:#F57C00;
+    --primary-light:#FF9800;
+    --secondary:#455A64;
+    --accent:#00BCD4;
+
+    --white:#ffffff;
+    --light:#f7f8fb;
+    --gray:#eceff1;
+    --dark:#263238;
+
+    --success:#43a047;
+    --danger:#e53935;
+
+    /* Sombras */
+
+    --shadow-sm:0 5px 15px rgba(0,0,0,.08);
+
+    --shadow-md:0 10px 30px rgba(0,0,0,.15);
+
+    --shadow-lg:0 20px 45px rgba(0,0,0,.20);
+
+    /* Bordes */
+
+    --radius:18px;
+
+    /* Transiciones */
+
+    --transition:.35s ease;
+
+}
+
+
+
+/*==========================================================
+    MODO OSCURO
+==========================================================*/
+
+body.dark{
+
+    --white:#121212;
+
+    --light:#1d1d1d;
+
+    --gray:#2b2b2b;
+
+    --dark:#eceff1;
+
+}
+
+
+
+/*==========================================================
+    RESET
+==========================================================*/
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:var(--light);
+
+    color:var(--dark);
+
+    overflow-x:hidden;
+
+}
+
+
+
+/*==========================================================
+    SCROLLBAR
+==========================================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:var(--gray);
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--primary-light);
+
+}
+
+
+
+/*==========================================================
+    UTILIDADES
+==========================================================*/
+
+.container{
+
+    width:min(1200px,90%);
+
+    margin:auto;
+
+}
+
+
+
+.section{
+
+    padding:110px 0;
+
+}
+
+
+
+img{
+
+    width:100%;
+
+    display:block;
+
+}
+
+
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+
+
+ul{
+
+    list-style:none;
+
+}
+
+
+
+button{
+
+    cursor:pointer;
+
+    border:none;
+
+    font-family:inherit;
+
+}
+
+
+
+input,
+
+textarea,
+
+select{
+
+    font-family:inherit;
+
+}
+
+
+
+/*==========================================================
+    TÍTULOS
+==========================================================*/
+
+header{
+    background: white !important;
+}
+.section-header{
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+}
+
+
+
+.tag{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    background:rgba(245,124,0,.15);
+
+    color:var(--primary);
+
+    border-radius:50px;
+
+    font-size:.9rem;
+
+    font-weight:600;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.section-header h2{
+
+    font-size:2.8rem;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.section-header p{
+
+    max-width:750px;
+
+    margin:auto;
+
+    color:#777;
+
+    line-height:1.8;
+
+}
+
+
+
+/*==========================================================
+    LOADER
+==========================================================*/
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:white;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    z-index:99999;
+
+    transition:.8s;
+
+}
+
+
+
+.spinner{
+
+    width:80px;
+
+    height:80px;
+
+    border:6px solid #ddd;
+
+    border-top:6px solid var(--primary);
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+    margin-bottom:25px;
+
+}
+
+
+
+#loader h2{
+
+    color:var(--primary);
+
+}
+
+
+
+@keyframes spin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+
+/*==========================================================
+    BARRA DE PROGRESO
+==========================================================*/
+
+#progressBar{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:0;
+
+    height:5px;
+
+    background:linear-gradient(90deg,var(--primary),var(--accent));
+
+    z-index:9999;
+
+}
+
+
+
+/*==========================================================
+    BOTÓN ARRIBA
+==========================================================*/
+
+#btnTop{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    color:white;
+
+    font-size:20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    box-shadow:var(--shadow-md);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.4s;
+
+    z-index:999;
+
+}
+
+
+
+#btnTop.active{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+
+
+
+#btnTop:hover{
+
+    transform:translateY(-8px);
+
+}
+
+
+
+/*==========================================================
+    NAVBAR
+==========================================================*/
+
+header{
+
+    position:fixed;
+
+    top:0;
+
+    width:100%;
+
+    z-index:999;
+
+    transition:.4s;
+
+}
+
+
+
+header.scrolled{
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+
+
+.navbar{
+
+    width:min(1250px,94%);
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    height:90px;
+
+}
+
+
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    min-width:270px;
+}
+
+
+
+.logo img{
+
+    width:65px;
+
+}
+
+
+
+.logo h1{
+
+    font-size:1.6rem;
+
+    color:var(--primary);
+
+}
+
+
+
+.logo span{
+
+    color:#777;
+
+}
+
+
+
+.nav-links{
+
+    display:flex;
+
+    gap:35px;
+
+}
+
+
+
+.nav-links a{
+
+    position:relative;
+
+    font-weight:500;
+
+    transition:.3s;
+
+}
+
+
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0;
+
+    height:3px;
+
+    background:var(--primary);
+
+    transition:.4s;
+
+}
+
+
+
+.nav-links a:hover::after{
+
+    width:100%;
+
+}
+
+
+
+.nav-links a:hover{
+
+    color:var(--primary);
+
+}
+
+
+
+.nav-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+
+#language{
+
+    padding:8px 12px;
+
+    border-radius:12px;
+
+    border:none;
+
+    background:var(--gray);
+
+}
+
+
+
+#darkMode{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    color:white;
+
+    font-size:18px;
+
+}
+
+
+
+.dashboard-btn{
+
+    padding:12px 22px;
+
+    background:var(--primary);
+
+    color:white;
+
+    border-radius:50px;
+
+    transition:.35s;
+
+}
+
+
+
+.dashboard-btn:hover{
+
+    transform:translateY(-5px);
+
+}
+
+
+
+.menu-toggle{
+
+    display:none;
+
+}
+
+
+
+/*==========================================================
+    HERO
+==========================================================*/
+
+.hero{
+
+    min-height:100vh;
+
+    background:
+
+    linear-gradient(
+
+    rgba(0,0,0,.55),
+
+    rgba(0,0,0,.60)
+
+    ),
+
+    url("img/caption.jpg") center/cover;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+
+
+.hero-overlay{
+
+    width:100%;
+
+}
+
+
+
+.hero-content{
+
+    width:min(700px,90%);
+
+    margin:auto;
+
+    text-align:center;
+
+    color:white;
+
+}
+
+
+
+.subtitle{
+
+    display:inline-block;
+
+    background:rgba(255,255,255,.18);
+
+    padding:10px 20px;
+
+    border-radius:50px;
+
+    backdrop-filter:blur(8px);
+
+    margin-bottom:25px;
+
+}
+
+
+
+.hero-content h2{
+
+    font-size:4rem;
+
+    line-height:1.2;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.hero-content p{
+
+    font-size:1.1rem;
+
+    line-height:1.8;
+
+    margin-bottom:40px;
+
+}
+
+
+
+.hero-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+.btn-primary,
+
+.btn-secondary{
+
+    padding:15px 35px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+
+
+.btn-primary{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+
+
+.btn-secondary{
+
+    border:2px solid white;
+
+    color:white;
+
+}
+
+
+
+.btn-primary:hover,
+
+.btn-secondary:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+/*==========================================================
+    NOSOTROS
+==========================================================*/
+
+#nosotros{
+
+    background:var(--white);
+
+}
+
+.about-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:70px;
+
+    align-items:center;
+
+}
+
+.about-image{
+
+    position:relative;
+
+}
+
+.about-image img{
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow-lg);
+
+    transition:var(--transition);
+
+}
+
+.about-image:hover img{
+
+    transform:scale(1.02);
+
+}
+
+.about-content{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:25px;
+
+}
+
+.about-card{
+
+    display:flex;
+
+    gap:20px;
+
+    align-items:flex-start;
+
+    padding:28px;
+
+    background:var(--white);
+
+    border-radius:20px;
+
+    box-shadow:var(--shadow-sm);
+
+    transition:var(--transition);
+
+    border-left:5px solid transparent;
+
+}
+
+.about-card:hover{
+
+    transform:translateY(-8px);
+
+    border-left:5px solid var(--primary);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.about-card i{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    color:white;
+
+    font-size:28px;
+
+    flex-shrink:0;
+
+}
+
+.about-card h3{
+
+    margin-bottom:12px;
+
+    font-size:1.25rem;
+
+}
+
+.about-card p{
+
+    line-height:1.8;
+
+    color:#666;
+
+}
+
+
+
+/*==========================================================
+    VALORES
+==========================================================*/
+
+.values{
+
+    position: relative;
+
+    background:
+        linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.70)),
+        url("img/valores.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding:110px 0;
+
+}
+
+.values-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+}
+
+.value-card{
+
+    padding:45px 30px;
+
+    text-align:center;
+
+    border-radius:22px;
+
+    background:var(--white);
+
+    box-shadow:var(--shadow-sm);
+
+    transition:var(--transition);
+
+}
+
+.value-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.value-card i{
+
+    width:85px;
+
+    height:85px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    color:white;
+
+    font-size:34px;
+
+    margin-bottom:25px;
+
+}
+
+.value-card h3{
+
+    margin-bottom:15px;
+
+}
+
+.value-card p{
+
+    color:#777;
+
+    line-height:1.8;
+
+}
+
+
+
+/*==========================================================
+    WHY US
+==========================================================*/
+
+.why-us{
+
+    background:
+        linear-gradient(rgba(255,255,255,.65), rgba(255,255,255,.65)),
+        url("img/wifi.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding:110px 0;
+
+}
+.features-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:35px;
+
+}
+
+.feature-card{
+
+    background:rgba(255,255,255,.75);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:22px;
+
+    padding:45px 30px;
+
+    text-align:center;
+
+    transition:var(--transition);
+
+    border:1px solid rgba(255,255,255,.4);
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.feature-card i{
+
+    font-size:42px;
+
+    margin-bottom:22px;
+
+    color:var(--primary);
+
+}
+
+.feature-card h3{
+
+    margin-bottom:15px;
+
+}
+
+.feature-card p{
+
+    color:#777;
+
+    line-height:1.8;
+
+}
+
+
+
+/*==========================================================
+    GASTRONOMÍA
+==========================================================*/
+
+#gastronomia{
+
+    background:var(--white);
+
+}
+
+.food-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+}
+
+.food-card{
+
+    overflow:hidden;
+
+    border-radius:22px;
+
+    background:white;
+
+    box-shadow:var(--shadow-sm);
+
+    transition:var(--transition);
+
+}
+
+.food-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.food-card img{
+
+    height:260px;
+
+    object-fit:cover;
+
+    transition:.6s;
+
+}
+
+.food-card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+.food-info{
+
+    padding:25px;
+
+}
+
+.food-info h3{
+
+    margin-bottom:12px;
+
+    color:var(--secondary);
+
+}
+
+.food-info p{
+
+    color:#666;
+
+    line-height:1.8;
+
+}
+
+
+
+/*==========================================================
+    EFECTOS GENERALES
+==========================================================*/
+
+.about-card,
+.value-card,
+.feature-card,
+.food-card{
+
+    cursor:pointer;
+
+}
+
+.about-card:hover i,
+.value-card:hover i{
+
+    transform:rotate(8deg) scale(1.08);
+
+}
+
+.about-card i,
+.value-card i{
+
+    transition:.45s;
+
+}
+
+.food-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+        transparent,
+        rgba(0,0,0,.12)
+    );
+
+    opacity:0;
+
+    transition:.4s;
+
+}
+
+.food-card:hover::after{
+
+    opacity:1;
+
+}
+
+/*==========================================================
+    TURISMO
+==========================================================*/
+
+.turismo{
+
+    background:linear-gradient(
+        180deg,
+        var(--light),
+        var(--white)
+    );
+
+    padding:110px 0;
+
+}
+
+.turismo-content{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:70px;
+
+    align-items:center;
+
+}
+
+.turismo-image{
+
+    overflow:hidden;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.turismo-image img{
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.7s;
+
+}
+
+.turismo-image:hover img{
+
+    transform:scale(1.08);
+
+}
+
+.turismo-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+.info-item{
+
+    display:flex;
+
+    gap:22px;
+
+    align-items:flex-start;
+
+    padding:25px;
+
+    background:var(--white);
+
+    border-radius:20px;
+
+    box-shadow:var(--shadow-sm);
+
+    transition:var(--transition);
+
+}
+
+.info-item:hover{
+
+    transform:translateX(10px);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.info-item i{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        var(--accent),
+        var(--primary)
+    );
+
+    color:white;
+
+    font-size:28px;
+
+}
+
+.info-item h3{
+
+    margin-bottom:10px;
+
+}
+
+.info-item p{
+
+    color:#666;
+
+    line-height:1.8;
+
+}
+
+
+
+/*==========================================================
+    TOURS
+==========================================================*/
+
+.tour-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:35px;
+
+}
+
+.tour-card{
+
+    overflow:hidden;
+
+    border-radius:22px;
+
+    background:var(--white);
+
+    box-shadow:var(--shadow-sm);
+
+    transition:.4s;
+
+}
+
+.tour-card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.tour-card img{
+
+    height:260px;
+
+    object-fit:cover;
+
+    transition:.7s;
+
+}
+
+.tour-card:hover img{
+
+    transform:scale(1.12);
+
+}
+
+.tour-info{
+
+    padding:28px;
+
+}
+
+.tour-info h3{
+
+    margin-bottom:15px;
+
+    color:var(--secondary);
+
+}
+
+.tour-info p{
+
+    line-height:1.8;
+
+    color:#666;
+
+}
+
+
+
+/*==========================================================
+    CONTADORES
+==========================================================*/
+
+.statistics{
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    padding:100px 0;
+
+}
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+}
+
+.stat-card{
+
+    text-align:center;
+
+    color:white;
+
+    padding:40px 20px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(10px);
+
+    transition:.4s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.stat-card i{
+
+    font-size:42px;
+
+    margin-bottom:20px;
+
+}
+
+.stat-card h2{
+
+    font-size:3rem;
+
+    margin-bottom:10px;
+
+}
+
+
+
+/*==========================================================
+    GALERÍA
+==========================================================*/
+
+.gallery{
+
+    padding:110px 0;
+
+    background:var(--light);
+
+}
+
+.gallery-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+.gallery-grid img{
+
+    height:260px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    transition:.6s;
+
+    cursor:pointer;
+
+}
+
+.gallery-grid img:hover{
+
+    transform:scale(1.06);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+
+
+/*==========================================================
+    TESTIMONIOS
+==========================================================*/
+
+.testimonials{
+
+    background:var(--white);
+
+    padding:110px 0;
+
+}
+
+.testimonial-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+.testimonial-card{
+
+    padding:35px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    background:var(--light);
+
+    box-shadow:var(--shadow-sm);
+
+    transition:.4s;
+
+}
+
+.testimonial-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.testimonial-card img{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    margin:auto;
+
+    margin-bottom:20px;
+
+    border:4px solid var(--primary);
+
+}
+
+.testimonial-card h3{
+
+    margin-bottom:10px;
+
+}
+
+.stars{
+
+    color:#FFC107;
+
+    margin-bottom:15px;
+
+    font-size:20px;
+
+}
+
+.testimonial-card p{
+
+    color:#666;
+
+    line-height:1.8;
+
+    font-style:italic;
+
+}
+
+
+
+/*==========================================================
+    EFECTOS
+==========================================================*/
+
+.tour-card,
+.stat-card,
+.gallery-grid img,
+.testimonial-card{
+
+    cursor:pointer;
+
+}
+
+.tour-card:hover h3,
+.info-item:hover h3{
+
+    color:var(--primary);
+
+}
+
+.gallery-grid img{
+
+    filter:brightness(.96);
+
+}
+
+.gallery-grid img:hover{
+
+    filter:brightness(1);
+
+}
+
+/*==========================================================
+    RESERVAS
+==========================================================*/
+
+.reservation-section{
+
+    background:linear-gradient(
+        180deg,
+        var(--white),
+        var(--light)
+    );
+
+}
+
+.reservation-grid{
+
+    display:grid;
+
+    grid-template-columns:1.2fr .8fr;
+
+    gap:45px;
+
+    align-items:start;
+
+}
+
+.reservation-form{
+
+    background:var(--white);
+
+    padding:40px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    margin-bottom:22px;
+
+}
+
+.form-group label{
+
+    font-weight:600;
+
+    margin-bottom:8px;
+
+    color:var(--secondary);
+
+}
+
+.form-group input,
+.form-group textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    border:2px solid #e5e5e5;
+
+    border-radius:14px;
+
+    background:var(--light);
+
+    transition:.35s;
+
+}
+
+.form-group textarea{
+
+    resize:none;
+
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+
+    outline:none;
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 0 4px rgba(245,124,0,.12);
+
+}
+
+.reservation-form button{
+
+    width:100%;
+
+    margin-top:10px;
+
+}
+
+
+
+/*==========================================================
+    INFORMACIÓN
+==========================================================*/
+
+.reservation-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:25px;
+
+}
+
+.info-box{
+
+    background:var(--white);
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:var(--shadow-sm);
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.info-box:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.info-box i{
+
+    width:70px;
+
+    height:70px;
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--accent)
+    );
+
+    color:white;
+
+    font-size:28px;
+
+    margin-bottom:20px;
+
+}
+
+.info-box h3{
+
+    margin-bottom:12px;
+
+}
+
+.info-box p{
+
+    color:#666;
+
+    line-height:1.8;
+
+}
+
+
+
+/*==========================================================
+    BOTÓN WHATSAPP
+==========================================================*/
+
+.btn-whatsapp{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:18px;
+
+    border-radius:50px;
+
+    background:#25D366;
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.btn-whatsapp:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+
+
+/*==========================================================
+    GOOGLE MAPS
+==========================================================*/
+
+.map-container{
+
+    overflow:hidden;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.map-container iframe{
+
+    width:100%;
+
+    height:520px;
+
+    border:none;
+
+}
+
+
+
+/*==========================================================
+    REDES SOCIALES
+==========================================================*/
+
+.social-section{
+
+    padding:110px 0;
+
+    background:var(--secondary);
+
+    color:white;
+
+}
+
+.social-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:30px;
+
+}
+
+.social-grid a{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:18px;
+
+    padding:30px;
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    transition:.35s;
+
+    font-size:1.1rem;
+
+    font-weight:600;
+
+}
+
+.social-grid a:hover{
+
+    background:var(--primary);
+
+    transform:translateY(-8px);
+
+}
+
+.social-grid i{
+
+    font-size:34px;
+
+}
+
+
+
+/*==========================================================
+    HERRAMIENTAS TECNOLÓGICAS
+==========================================================*/
+
+.metrics{
+
+    background:var(--light);
+
+    padding:110px 0;
+
+}
+
+.metrics-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:25px;
+
+}
+
+.metric-card{
+
+    background:var(--white);
+
+    border-radius:20px;
+
+    padding:35px 20px;
+
+    text-align:center;
+
+    box-shadow:var(--shadow-sm);
+
+    transition:.35s;
+
+    font-size:45px;
+
+}
+
+.metric-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.metric-card h3{
+
+    margin-top:18px;
+
+    font-size:1.05rem;
+
+    color:var(--secondary);
+
+}
+
+
+
+/*==========================================================
+    FOOTER
+==========================================================*/
+
+footer{
+
+    background:#1f2933;
+
+    color:white;
+
+    padding:80px 0 30px;
+
+}
+
+.footer-grid{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr 1fr;
+
+    gap:50px;
+
+    margin-bottom:40px;
+
+}
+
+.footer-grid h2{
+
+    color:var(--primary);
+
+    margin-bottom:18px;
+
+}
+
+.footer-grid h3{
+
+    margin-bottom:20px;
+
+}
+
+.footer-grid p{
+
+    color:#cfd8dc;
+
+    line-height:1.8;
+
+}
+
+.footer-grid ul{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.footer-grid a{
+
+    color:#cfd8dc;
+
+    transition:.3s;
+
+}
+
+.footer-grid a:hover{
+
+    color:var(--primary);
+
+    padding-left:8px;
+
+}
+
+.copyright{
+
+    text-align:center;
+
+    border-top:1px solid rgba(255,255,255,.12);
+
+    padding-top:25px;
+
+    color:#b0bec5;
+
+}
+
+
+
+/*==========================================================
+    BOTÓN FLOTANTE
+==========================================================*/
+
+#floatingWhatsapp{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:95px;
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#25D366;
+
+    color:white;
+
+    font-size:30px;
+
+    box-shadow:var(--shadow-lg);
+
+    z-index:999;
+
+    animation:whatsappFloat 2s infinite;
+
+}
+
+@keyframes whatsappFloat{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+}
+
+/*==========================================================
+    ANIMACIONES GENERALES
+==========================================================*/
+
+.fade-up{
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    transition:all .8s ease;
+
+}
+
+.fade-up.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+.fade-left{
+
+    opacity:0;
+
+    transform:translateX(-60px);
+
+    transition:all .8s ease;
+
+}
+
+.fade-left.show{
+
+    opacity:1;
+
+    transform:translateX(0);
+
+}
+
+.fade-right{
+
+    opacity:0;
+
+    transform:translateX(60px);
+
+    transition:all .8s ease;
+
+}
+
+.fade-right.show{
+
+    opacity:1;
+
+    transform:translateX(0);
+
+}
+
+.zoom{
+
+    opacity:0;
+
+    transform:scale(.8);
+
+    transition:.8s;
+
+}
+
+.zoom.show{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+
+
+/*==========================================================
+    BOTONES PREMIUM
+==========================================================*/
+
+.btn-primary,
+.btn-secondary,
+.dashboard-btn,
+.btn-whatsapp{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.btn-primary::before,
+.btn-secondary::before,
+.dashboard-btn::before,
+.btn-whatsapp::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:70%;
+
+    height:100%;
+
+    background:rgba(255,255,255,.35);
+
+    transform:skewX(-30deg);
+
+    transition:.8s;
+
+}
+
+.btn-primary:hover::before,
+.btn-secondary:hover::before,
+.dashboard-btn:hover::before,
+.btn-whatsapp:hover::before{
+
+    left:150%;
+
+}
+
+
+
+/*==========================================================
+    EFECTO GLASS
+==========================================================*/
+
+.glass{
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(14px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+}
+
+
+
+/*==========================================================
+    SEPARADORES
+==========================================================*/
+
+.wave{
+
+    position:relative;
+
+}
+
+.wave::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:-1px;
+
+    left:0;
+
+    width:100%;
+
+    height:90px;
+
+    background:url("../img/wave.svg") center bottom/cover no-repeat;
+
+}
+
+
+
+/*==========================================================
+    IMÁGENES
+==========================================================*/
+
+img{
+
+    transition:.5s;
+
+}
+
+img:hover{
+
+    filter:brightness(1.05);
+
+}
+
+
+
+/*==========================================================
+    TARJETAS
+==========================================================*/
+
+.about-card,
+.value-card,
+.feature-card,
+.food-card,
+.tour-card,
+.metric-card,
+.info-box,
+.testimonial-card{
+
+    position:relative;
+
+}
+
+.about-card::before,
+.value-card::before,
+.feature-card::before,
+.food-card::before,
+.tour-card::before,
+.metric-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:0;
+
+    height:4px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--accent)
+    );
+
+    transition:.45s;
+
+}
+
+.about-card:hover::before,
+.value-card:hover::before,
+.feature-card:hover::before,
+.food-card:hover::before,
+.tour-card:hover::before,
+.metric-card:hover::before{
+
+    width:100%;
+
+}
+
+
+
+/*==========================================================
+    SOMBRAS
+==========================================================*/
+
+.shadow-hover:hover{
+
+    box-shadow:0 25px 60px rgba(0,0,0,.20);
+
+}
+
+
+
+/*==========================================================
+    ICONOS
+==========================================================*/
+
+.about-card i,
+.value-card i,
+.feature-card i,
+.info-box i{
+
+    transition:.45s;
+
+}
+
+.about-card:hover i,
+.value-card:hover i,
+.feature-card:hover i,
+.info-box:hover i{
+
+    transform:rotate(10deg) scale(1.12);
+
+}
+
+
+
+/*==========================================================
+    TITULOS
+==========================================================*/
+
+.section-header h2{
+
+    position:relative;
+
+    display:inline-block;
+
+}
+
+.section-header h2::after{
+
+    content:"";
+
+    width:90px;
+
+    height:5px;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--accent)
+    );
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    bottom:-18px;
+
+}
+
+
+
+/*==========================================================
+    LINKS
+==========================================================*/
+
+a{
+
+    transition:.3s;
+
+}
+
+a:hover{
+
+    color:var(--primary);
+
+}
+
+
+
+/*==========================================================
+    HOVER IMAGENES
+==========================================================*/
+
+.gallery-grid img,
+.food-card img,
+.tour-card img{
+
+    cursor:pointer;
+
+}
+
+
+
+/*==========================================================
+    UTILIDADES
+==========================================================*/
+
+.text-center{
+
+    text-align:center;
+
+}
+
+.mt-1{
+
+    margin-top:10px;
+
+}
+
+.mt-2{
+
+    margin-top:20px;
+
+}
+
+.mt-3{
+
+    margin-top:30px;
+
+}
+
+.mt-4{
+
+    margin-top:40px;
+
+}
+
+.mt-5{
+
+    margin-top:50px;
+
+}
+
+.mb-1{
+
+    margin-bottom:10px;
+
+}
+
+.mb-2{
+
+    margin-bottom:20px;
+
+}
+
+.mb-3{
+
+    margin-bottom:30px;
+
+}
+
+.mb-4{
+
+    margin-bottom:40px;
+
+}
+
+.mb-5{
+
+    margin-bottom:50px;
+
+}
+
+
+
+/*==========================================================
+    SCROLL SUAVE
+==========================================================*/
+
+html{
+
+    scroll-padding-top:95px;
+
+}
+
+/*==========================================================
+    MODO OSCURO COMPLETO
+==========================================================*/
+
+body.dark{
+
+    background:#121212;
+
+    color:#f5f5f5;
+
+}
+
+body.dark header.scrolled{
+
+    background:rgba(20,20,20,.95);
+
+}
+
+body.dark .about-card,
+body.dark .value-card,
+body.dark .feature-card,
+body.dark .food-card,
+body.dark .tour-card,
+body.dark .testimonial-card,
+body.dark .reservation-form,
+body.dark .info-box,
+body.dark .metric-card{
+
+    background:#1f1f1f;
+
+    color:#ffffff;
+
+}
+
+body.dark .section-header p,
+body.dark .food-info p,
+body.dark .tour-info p,
+body.dark .testimonial-card p,
+body.dark .about-card p,
+body.dark .info-item p{
+
+    color:#d6d6d6;
+
+}
+
+body.dark footer{
+
+    background:#0d0d0d;
+
+}
+
+
+
+/*==========================================================
+    FORMULARIOS
+==========================================================*/
+
+body.dark input,
+body.dark textarea,
+body.dark select{
+
+    background:#2a2a2a;
+
+    color:#ffffff;
+
+    border:1px solid #444;
+
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder{
+
+    color:#bdbdbd;
+
+}
+
+
+
+/*==========================================================
+    RESPONSIVE
+==========================================================*/
+
+@media(max-width:1200px){
+
+    .container{
+
+        width:95%;
+
+    }
+
+}
+
+
+
+/*==========================================================
+    TABLETS
+==========================================================*/
+
+@media(max-width:992px){
+
+    .about-grid,
+    .turismo-content,
+    .reservation-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .food-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .tour-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .values-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .features-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .gallery-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .testimonial-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .stats-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .metrics-grid{
+
+        grid-template-columns:repeat(3,1fr);
+
+    }
+
+}
+
+
+
+/*==========================================================
+    CELULARES
+==========================================================*/
+
+@media(max-width:768px){
+
+    .hero-content h2{
+
+        font-size:2.5rem;
+
+    }
+
+    .hero-buttons{
+
+        flex-direction:column;
+
+    }
+
+    .nav-links{
+
+        position:fixed;
+
+        top:90px;
+
+        right:-100%;
+
+        width:280px;
+
+        height:calc(100vh - 90px);
+
+        background:var(--white);
+
+        flex-direction:column;
+
+        justify-content:flex-start;
+
+        align-items:center;
+
+        gap:30px;
+
+        padding-top:40px;
+
+        transition:.4s;
+
+        box-shadow:-5px 0 25px rgba(0,0,0,.15);
+
+    }
+
+    .nav-links.active{
+
+        right:0;
+
+    }
+
+    .menu-toggle{
+
+        display:block;
+
+        font-size:28px;
+
+        cursor:pointer;
+
+    }
+
+    .food-grid,
+    .tour-grid,
+    .values-grid,
+    .features-grid,
+    .gallery-grid,
+    .testimonial-grid,
+    .stats-grid,
+    .metrics-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .footer-grid{
+
+        grid-template-columns:1fr;
+
+        text-align:center;
+
+    }
+
+    .social-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .section{
+
+        padding:80px 0;
+
+    }
+
+}
+
+
+
+/*==========================================================
+    CELULARES PEQUEÑOS
+==========================================================*/
+
+@media(max-width:480px){
+
+    .hero-content h2{
+
+        font-size:2rem;
+
+    }
+
+    .section-header h2{
+
+        font-size:2rem;
+
+    }
+
+    .logo h1{
+
+        font-size:1.2rem;
+
+    }
+
+    .btn-primary,
+    .btn-secondary{
+
+        width:100%;
+
+        text-align:center;
+
+    }
+
+}
+
+/*==========================================================
+    PARTE 7
+    EFECTOS PREMIUM
+==========================================================*/
+
+
+/*==================================
+    CURSOR PERSONALIZADO
+==================================*/
+
+body{
+
+    cursor:default;
+
+}
+
+button,
+a,
+input,
+textarea,
+select{
+
+    cursor:pointer;
+
+}
+
+
+
+/*==================================
+    SELECCIÓN DE TEXTO
+==================================*/
+
+::selection{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+
+
+/*==================================
+    EFECTO EN LOS TÍTULOS
+==================================*/
+
+.section-header h2{
+
+    transition:.4s;
+
+}
+
+.section-header:hover h2{
+
+    color:var(--primary);
+
+    letter-spacing:1px;
+
+}
+
+
+
+/*==================================
+    TARJETAS PREMIUM
+==================================*/
+
+.about-card,
+.value-card,
+.feature-card,
+.food-card,
+.tour-card,
+.metric-card,
+.testimonial-card,
+.info-box{
+
+    overflow:hidden;
+
+}
+
+.about-card::after,
+.value-card::after,
+.feature-card::after,
+.food-card::after,
+.tour-card::after,
+.metric-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:-100%;
+
+    left:-100%;
+
+    width:220%;
+
+    height:220%;
+
+    background:linear-gradient(
+
+        135deg,
+
+        transparent,
+
+        rgba(255,255,255,.15),
+
+        transparent
+
+    );
+
+    transform:rotate(25deg);
+
+    transition:1s;
+
+}
+
+.about-card:hover::after,
+.value-card:hover::after,
+.feature-card:hover::after,
+.food-card:hover::after,
+.tour-card:hover::after,
+.metric-card:hover::after{
+
+    top:100%;
+
+    left:100%;
+
+}
+
+
+
+/*==================================
+    EFECTO 3D
+==================================*/
+
+.food-card:hover,
+.tour-card:hover,
+.metric-card:hover{
+
+    transform:
+
+    perspective(1000px)
+
+    rotateX(2deg)
+
+    rotateY(-2deg)
+
+    translateY(-10px);
+
+}
+
+
+
+/*==================================
+    HERO
+==================================*/
+
+.hero{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:650px;
+
+    height:650px;
+
+    background:rgba(255,255,255,.05);
+
+    border-radius:50%;
+
+    top:-220px;
+
+    right:-220px;
+
+    animation:floatCircle 12s infinite linear;
+
+}
+
+.hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:420px;
+
+    height:420px;
+
+    background:rgba(255,255,255,.04);
+
+    border-radius:50%;
+
+    bottom:-180px;
+
+    left:-180px;
+
+    animation:floatCircle2 10s infinite linear;
+
+}
+
+
+
+@keyframes floatCircle{
+
+    0%{
+
+        transform:rotate(0deg);
+
+    }
+
+    100%{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+
+@keyframes floatCircle2{
+
+    0%{
+
+        transform:rotate(360deg);
+
+    }
+
+    100%{
+
+        transform:rotate(0deg);
+
+    }
+
+}
+
+
+
+/*==================================
+    BOTONES
+==================================*/
+
+.btn-primary{
+
+    background:linear-gradient(
+
+        135deg,
+
+        var(--primary),
+
+        var(--primary-light)
+
+    );
+
+}
+
+.btn-primary:hover{
+
+    box-shadow:
+
+    0 15px 35px rgba(245,124,0,.35);
+
+}
+
+
+
+.btn-secondary:hover{
+
+    background:white;
+
+    color:var(--primary);
+
+}
+
+
+
+/*==================================
+    ICONOS
+==================================*/
+
+.about-card i,
+.value-card i,
+.feature-card i,
+.info-box i{
+
+    box-shadow:
+
+    0 15px 30px rgba(245,124,0,.25);
+
+}
+
+
+
+/*==================================
+    IMÁGENES
+==================================*/
+
+.about-image{
+
+    overflow:hidden;
+
+    border-radius:25px;
+
+}
+
+.about-image img{
+
+    transition:.8s;
+
+}
+
+.about-image:hover img{
+
+    transform:scale(1.08);
+
+}
+
+
+
+/*==================================
+    GALERÍA
+==================================*/
+
+.gallery-grid{
+
+    position:relative;
+
+}
+
+.gallery-grid img{
+
+    border:4px solid white;
+
+}
+
+.gallery-grid img:hover{
+
+    border-color:var(--primary);
+
+}
+
+
+
+/*==================================
+    ESTADÍSTICAS
+==================================*/
+
+.stat-card{
+
+    border:1px solid rgba(255,255,255,.2);
+
+}
+
+.stat-card h2{
+
+    font-weight:700;
+
+}
+
+.stat-card p{
+
+    letter-spacing:1px;
+
+}
+
+
+
+/*==================================
+    FOOTER
+==================================*/
+
+footer{
+
+    position:relative;
+
+}
+
+footer::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:linear-gradient(
+
+        90deg,
+
+        var(--primary),
+
+        var(--accent),
+
+        var(--primary)
+
+    );
+
+}
+
+
+
+/*==================================
+    ENLACES FOOTER
+==================================*/
+
+.footer-grid a{
+
+    display:inline-block;
+
+}
+
+.footer-grid a:hover{
+
+    transform:translateX(8px);
+
+}
+
+
+
+/*==================================
+    ANIMACIÓN SUAVE
+==================================*/
+
+.section{
+
+    animation:fadeSection .8s ease;
+
+}
+
+@keyframes fadeSection{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==========================================================
+    PARTE 8
+    ACABADOS PREMIUM
+==========================================================*/
+
+
+/*==================================
+    FONDOS DECORATIVOS
+==================================*/
+
+.section{
+
+    position:relative;
+
+}
+
+.section::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:250px;
+
+    height:250px;
+
+    border-radius:50%;
+
+    background:rgba(0,188,212,.04);
+
+    top:40px;
+
+    right:-120px;
+
+    filter:blur(25px);
+
+    pointer-events:none;
+
+}
+
+.section:nth-child(even)::before{
+
+    background:rgba(245,124,0,.05);
+
+    left:-120px;
+
+    right:auto;
+
+}
+
+
+
+/*==================================
+    ETIQUETAS (BADGES)
+==================================*/
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:8px 18px;
+
+    border-radius:50px;
+
+    background:rgba(245,124,0,.10);
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    font-size:.9rem;
+
+}
+
+.badge i{
+
+    font-size:15px;
+
+}
+
+
+
+/*==================================
+    HOVER EN IMÁGENES
+==================================*/
+
+.food-card img,
+.tour-card img,
+.gallery-grid img{
+
+    transition:transform .7s ease, filter .5s ease;
+
+}
+
+.food-card:hover img,
+.tour-card:hover img,
+.gallery-grid img:hover{
+
+    filter:saturate(1.15);
+
+}
+
+
+
+/*==================================
+    EFECTO EN FORMULARIOS
+==================================*/
+
+.form-group{
+
+    position:relative;
+
+}
+
+.form-group input,
+.form-group textarea{
+
+    transition:.35s;
+
+}
+
+.form-group input:hover,
+.form-group textarea:hover{
+
+    border-color:var(--accent);
+
+}
+
+
+
+/*==================================
+    TABLAS (Dashboard)
+==================================*/
+
+.table-style{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+.table-style th{
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:18px;
+
+}
+
+.table-style td{
+
+    padding:15px;
+
+    border-bottom:1px solid #ececec;
+
+}
+
+.table-style tr:hover{
+
+    background:#fafafa;
+
+}
+
+
+
+/*==================================
+    TARJETAS KPI
+==================================*/
+
+.kpi-card{
+
+    border-radius:20px;
+
+    padding:35px;
+
+    background:linear-gradient(
+
+        135deg,
+
+        white,
+
+        #fafafa
+
+    );
+
+    box-shadow:var(--shadow-sm);
+
+    transition:.4s;
+
+}
+
+.kpi-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.kpi-card h2{
+
+    font-size:2.6rem;
+
+    color:var(--primary);
+
+}
+
+.kpi-card span{
+
+    color:#777;
+
+}
+
+
+
+/*==================================
+    BARRAS DE PROGRESO
+==================================*/
+
+.progress{
+
+    width:100%;
+
+    height:10px;
+
+    background:#e0e0e0;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+}
+
+.progress div{
+
+    height:100%;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+
+        90deg,
+
+        var(--primary),
+
+        var(--accent)
+
+    );
+
+}
+
+
+
+/*==================================
+    ICONOS SOCIALES
+==================================*/
+
+.social-grid a i{
+
+    transition:.4s;
+
+}
+
+.social-grid a:hover i{
+
+    transform:scale(1.25) rotate(8deg);
+
+}
+
+
+
+/*==================================
+    EFECTO GLASS
+==================================*/
+
+.glass-card{
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(14px);
+
+    border:1px solid rgba(255,255,255,.22);
+
+}
+
+
+
+/*==================================
+    BREADCRUMB
+==================================*/
+
+.breadcrumb{
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:center;
+
+    font-size:.95rem;
+
+    color:#777;
+
+}
+
+.breadcrumb a{
+
+    color:var(--primary);
+
+}
+
+
+
+/*==================================
+    TOOLTIPS
+==================================*/
+
+.tooltip{
+
+    position:relative;
+
+}
+
+.tooltip:hover::after{
+
+    content:attr(data-title);
+
+    position:absolute;
+
+    bottom:130%;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    background:#222;
+
+    color:white;
+
+    padding:8px 12px;
+
+    border-radius:8px;
+
+    font-size:.8rem;
+
+    white-space:nowrap;
+
+}
+
+
+
+/*==================================
+    EFECTOS EN BOTONES
+==================================*/
+
+button{
+
+    transition:.35s;
+
+}
+
+button:active{
+
+    transform:scale(.96);
+
+}
+
+
+
+/*==================================
+    MODO OSCURO EXTRA
+==================================*/
+
+body.dark .table-style td{
+
+    border-color:#333;
+
+}
+
+body.dark .table-style tr:hover{
+
+    background:#202020;
+
+}
+
+body.dark .kpi-card{
+
+    background:#1b1b1b;
+
+}
+
+body.dark .progress{
+
+    background:#333;
+
+}
+
+body.dark .badge{
+
+    background:rgba(245,124,0,.18);
+
+}
+
+/*==========================================================
+    PARTE 9
+    INTERACCIONES Y ACABADO PROFESIONAL
+==========================================================*/
+
+
+/*==================================
+    MENÚ MÓVIL
+==================================*/
+
+.menu-toggle{
+
+    width:45px;
+
+    height:45px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:12px;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    font-size:22px;
+
+    transition:.35s;
+
+}
+
+.menu-toggle:hover{
+
+    transform:rotate(90deg);
+
+    background:var(--primary-light);
+
+}
+
+
+
+/*==================================
+    NAVBAR ACTIVA
+==================================*/
+
+.nav-links a.active{
+
+    color:var(--primary);
+
+    font-weight:700;
+
+}
+
+.nav-links a.active::after{
+
+    width:100%;
+
+}
+
+
+
+/*==================================
+    LOADER
+==================================*/
+
+body.loaded #loader{
+
+    opacity:0;
+
+    visibility:hidden;
+
+}
+
+
+
+/*==================================
+    EFECTO PARALLAX
+==================================*/
+
+.hero{
+
+    background-attachment:fixed;
+
+}
+
+
+
+/*==================================
+    EFECTO EN BOTONES
+==================================*/
+
+.btn-primary,
+
+.dashboard-btn,
+
+.btn-whatsapp{
+
+    transition:
+
+    transform .35s,
+
+    box-shadow .35s,
+
+    background .35s;
+
+}
+
+.btn-primary:hover,
+
+.dashboard-btn:hover,
+
+.btn-whatsapp:hover{
+
+    transform:translateY(-6px);
+
+}
+
+
+
+/*==================================
+    TARJETAS
+==================================*/
+
+.food-card,
+
+.tour-card,
+
+.about-card,
+
+.value-card,
+
+.feature-card,
+
+.metric-card{
+
+    will-change:transform;
+
+}
+
+
+
+/*==================================
+    IMÁGENES
+==================================*/
+
+img{
+
+    image-rendering:auto;
+
+}
+
+
+
+/*==================================
+    INPUTS
+==================================*/
+
+input:focus,
+
+textarea:focus,
+
+select:focus{
+
+    outline:none;
+
+}
+
+
+
+/*==================================
+    BOTÓN ARRIBA
+==================================*/
+
+#btnTop{
+
+    transition:
+
+    opacity .4s,
+
+    transform .4s;
+
+}
+
+
+
+/*==================================
+    SCROLL REVEAL
+==================================*/
+
+.reveal{
+
+    opacity:0;
+
+    transform:translateY(80px);
+
+    transition:1s;
+
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+
+/*==================================
+    EFECTO ZOOM
+==================================*/
+
+.zoom-hover{
+
+    overflow:hidden;
+
+}
+
+.zoom-hover img{
+
+    transition:.8s;
+
+}
+
+.zoom-hover:hover img{
+
+    transform:scale(1.12);
+
+}
+
+
+
+/*==================================
+    SOMBRAS
+==================================*/
+
+.shadow-lg{
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.shadow-md{
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.shadow-sm{
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+
+
+/*==================================
+    BORDES
+==================================*/
+
+.rounded{
+
+    border-radius:20px;
+
+}
+
+
+
+/*==================================
+    ESPACIADOS
+==================================*/
+
+.py-5{
+
+    padding:80px 0;
+
+}
+
+.py-4{
+
+    padding:60px 0;
+
+}
+
+.py-3{
+
+    padding:40px 0;
+
+}
+
+.pt-5{
+
+    padding-top:80px;
+
+}
+
+.pb-5{
+
+    padding-bottom:80px;
+
+}
+
+
+
+/*==================================
+    FLEX
+==================================*/
+
+.d-flex{
+
+    display:flex;
+
+}
+
+.align-center{
+
+    align-items:center;
+
+}
+
+.justify-center{
+
+    justify-content:center;
+
+}
+
+.justify-between{
+
+    justify-content:space-between;
+
+}
+
+.flex-column{
+
+    flex-direction:column;
+
+}
+
+
+
+/*==================================
+    GRID
+==================================*/
+
+.grid-2{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:30px;
+
+}
+
+.grid-3{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+.grid-4{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+}
+
+
+
+/*==================================
+    TEXTO
+==================================*/
+
+.text-primary{
+
+    color:var(--primary);
+
+}
+
+.text-secondary{
+
+    color:var(--secondary);
+
+}
+
+.text-light{
+
+    color:#777;
+
+}
+
+.text-white{
+
+    color:#fff;
+
+}
+
+
+
+/*==================================
+    FONDOS
+==================================*/
+
+.bg-primary{
+
+    background:var(--primary);
+
+}
+
+.bg-light{
+
+    background:var(--light);
+
+}
+
+.bg-dark{
+
+    background:#121212;
+
+}
+
+
+
+/*==================================
+    OPACIDAD
+==================================*/
+
+.opacity-0{
+
+    opacity:0;
+
+}
+
+.opacity-1{
+
+    opacity:1;
+
+}
+
+/*==========================================================
+    PARTE 10
+    OPTIMIZACIÓN FINAL
+    Tulipan's Restaurant
+==========================================================*/
+
+
+/*==================================
+    RENDERIZADO
+==================================*/
+
+*{
+
+    -webkit-font-smoothing:antialiased;
+
+    -moz-osx-font-smoothing:grayscale;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+    text-rendering:optimizeLegibility;
+
+}
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+
+
+/*==================================
+    ACCESIBILIDAD
+==================================*/
+
+:focus-visible{
+
+    outline:3px solid var(--accent);
+
+    outline-offset:4px;
+
+    border-radius:6px;
+
+}
+
+button:focus-visible,
+a:focus-visible{
+
+    box-shadow:0 0 0 5px rgba(0,188,212,.25);
+
+}
+
+
+
+/*==================================
+    SCROLLBAR PREMIUM
+==================================*/
+
+::-webkit-scrollbar{
+
+    width:11px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#eeeeee;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(
+
+        180deg,
+
+        var(--primary),
+
+        var(--accent)
+
+    );
+
+    border-radius:30px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--primary);
+
+}
+
+
+
+/*==================================
+    MODO OSCURO
+==================================*/
+
+body.dark ::-webkit-scrollbar-track{
+
+    background:#1b1b1b;
+
+}
+
+
+
+/*==================================
+    IMPRESIÓN
+==================================*/
+
+@media print{
+
+    header,
+    footer,
+    .hero,
+    .social-section,
+    #floatingWhatsapp,
+    #btnTop{
+
+        display:none !important;
+
+    }
+
+    body{
+
+        background:white;
+
+        color:black;
+
+    }
+
+}
+
+
+
+/*==================================
+    PANTALLAS GRANDES
+==================================*/
+
+@media(min-width:1600px){
+
+    .container{
+
+        max-width:1450px;
+
+    }
+
+    .hero-content h2{
+
+        font-size:4.6rem;
+
+    }
+
+}
+
+
+
+/*==================================
+    4K
+==================================*/
+
+@media(min-width:2200px){
+
+    html{
+
+        font-size:19px;
+
+    }
+
+}
+
+
+
+/*==================================
+    UTILIDADES
+==================================*/
+
+.w-100{
+
+    width:100%;
+
+}
+
+.h-100{
+
+    height:100%;
+
+}
+
+.radius{
+
+    border-radius:20px;
+
+}
+
+.radius-lg{
+
+    border-radius:30px;
+
+}
+
+.radius-circle{
+
+    border-radius:50%;
+
+}
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.visible{
+
+    display:block !important;
+
+}
+
+
+
+/*==================================
+    OPACIDAD
+==================================*/
+
+.fade{
+
+    opacity:.6;
+
+}
+
+.fade:hover{
+
+    opacity:1;
+
+}
+
+
+
+/*==================================
+    TRANSICIONES
+==================================*/
+
+.transition{
+
+    transition:.4s ease;
+
+}
+
+
+
+/*==================================
+    FIN DEL CSS
+==================================*/
+
+/*
+
+████████╗██╗   ██╗██╗     ██╗██████╗  █████╗ ███╗   ██╗███████╗
+╚══██╔══╝██║   ██║██║     ██║██╔══██╗██╔══██╗████╗  ██║██╔════╝
+   ██║   ██║   ██║██║     ██║██████╔╝███████║██╔██╗ ██║███████╗
+   ██║   ██║   ██║██║     ██║██╔═══╝ ██╔══██║██║╚██╗██║╚════██║
+   ██║   ╚██████╔╝███████╗██║██║     ██║  ██║██║ ╚████║███████║
+   ╚═╝    ╚═════╝ ╚══════╝╚═╝╚═╝     ╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝
+
+        RESTAURANT & PERUVIAN CUISINE
+
+        styles.css  v1.0
+        Proyecto desarrollado para Tulipan's Restaurant
+
